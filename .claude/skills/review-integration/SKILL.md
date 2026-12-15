@@ -83,9 +83,10 @@ checklist mirrors this list including it.
    finding; at most a LOW note naming the setting, never a change to make now.
    The samples are also stricter than many libraries on the key itself. When an established
    library verifies the signature against the issuer's JWKS with an allow-list of RS256, RS384, or
-   both, these are LOW at most: accepting a key with no `alg`, setting no minimum RSA key size, and
-   not comparing the header's `alg` with the key's `alg`. `build-integration` Step 5 allows the
-   same exceptions. With no such allow-list, it is the HIGH finding in the severity guide below.
+   both, these are LOW at most: accepting a key with no `alg`, and setting no minimum RSA key size.
+   Not comparing the header's `alg` with the matched key's `alg` is MEDIUM: the fix is one check
+   before the library call. `build-integration` Step 5 draws the same lines. With no such
+   allow-list, it is the HIGH finding in the severity guide below.
 7. **`/userinfo`** — the only exchange that uses `Authorization: Bearer`. Reference: `userinfo()`
    in either sample's `oidc.js`.
 8. **API call header** — does a resource API call send the access token as an API key header
