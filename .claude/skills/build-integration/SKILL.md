@@ -124,8 +124,8 @@ a reason to replace it with hand-written cryptography:
 - **The RSA-1024 key** — some libraries set no minimum key size. Skip the case, or add a check on
   the key.
 - **The two tokens whose header `alg` differs from the key's `alg`** — a library given a bare
-  public key and a list of algorithms never sees the key's `alg`, so it may accept both. Compare
-  the header's `alg` with the matched JWK's `alg` before calling the library, or skip the cases.
+  public key and a list of algorithms never sees the key's `alg`, so it may accept both. Don't
+  skip these: compare the header's `alg` with the matched JWK's `alg` before calling the library.
 
 Name every skipped case in the hand-off. Both samples' own test suites (`confidential-client/test/smoke.mjs`,
 `public-client/test/smoke.mjs`) run this same vector through their own verifiers this same way —
