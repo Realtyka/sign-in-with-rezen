@@ -81,6 +81,11 @@ checklist mirrors this list including it.
    used later, one client at a time. A library that checks one algorithm per client and defaults
    to RS256 (Spring Security, `openid-client` v5) verifies today's tokens correctly — not a
    finding; at most a LOW note naming the setting, never a change to make now.
+   The samples are also stricter than many libraries on the key itself. When an established
+   library verifies the signature against the issuer's JWKS with an allow-list of RS256, RS384, or
+   both, these are LOW at most: accepting a key with no `alg`, setting no minimum RSA key size, and
+   not comparing the header's `alg` with the key's `alg`. `build-integration` Step 5 allows the
+   same exceptions. With no such allow-list, it is the HIGH finding in the severity guide below.
 7. **`/userinfo`** — the only exchange that uses `Authorization: Bearer`. Reference: `userinfo()`
    in either sample's `oidc.js`.
 8. **API call header** — does a resource API call send the access token as an API key header
@@ -147,7 +152,7 @@ behaviour — including an exchange it omits entirely, where the sample implemen
 
 Severity guide:
 - **HIGH** — a protocol weakening that an attacker could exploit (missing/weak PKCE, missing
-  `state`/`nonce` check, `alg` taken from the token header alone or not limited to RS256/RS384,
+  `state`/`nonce` check, `alg` not limited to an allow-list of RS256 and/or RS384,
   missing `iss`/`aud`/`exp` check, a secret or refresh token persisted somewhere a public client
   shouldn't keep it, revocation skipped on disconnect).
 - **MEDIUM** — a correctness or robustness gap that isn't directly exploitable but should be

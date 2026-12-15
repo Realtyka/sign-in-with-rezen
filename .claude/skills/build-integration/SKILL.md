@@ -115,7 +115,7 @@ The test must assert: verifying `valid.idToken`, and each `alsoValid[].idToken`,
 that case's `expect` string (a library words its own errors, so there assert only that it
 rejects).
 
-Three cases go beyond what a library promises. When a library does the verification, they are not
+Some cases go beyond what a library promises. When a library does the verification, they are not
 a reason to replace it with hand-written cryptography:
 - **The RS384 token in `alsoValid`** — a client set to RS256 alone rejects it, correctly. Skip the
   case, or assert the rejection.
@@ -123,6 +123,9 @@ a reason to replace it with hand-written cryptography:
   Refusing it is the samples' own stricter rule. Skip the case, or add a check on the key.
 - **The RSA-1024 key** — some libraries set no minimum key size. Skip the case, or add a check on
   the key.
+- **The two tokens whose header `alg` differs from the key's `alg`** — a library given a bare
+  public key and a list of algorithms never sees the key's `alg`, so it may accept both. Compare
+  the header's `alg` with the matched JWK's `alg` before calling the library, or skip the cases.
 
 Name every skipped case in the hand-off. Both samples' own test suites (`confidential-client/test/smoke.mjs`,
 `public-client/test/smoke.mjs`) run this same vector through their own verifiers this same way —
