@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Code review a pull request against this repository's samples. Checks client-side OAuth 2.1 / OIDC protocol correctness (discovery-driven endpoints, PKCE, state/nonce, RS256-only id_token verification), that the two samples' identity-token verifiers stay identical, that no secret or token ever reaches a log, a URL, or a fixture, and that every file still meets this repository's client-presentable bar.
+description: Code review a pull request against this repository's samples. Checks client-side OAuth 2.1 / OIDC protocol correctness (discovery-driven endpoints, PKCE, state/nonce, id_token verification limited to RS256/RS384 with the algorithm bound to the published key), that the two samples' identity-token verifiers stay identical, that no secret or token ever reaches a log, a URL, or a fixture, and that every file still meets this repository's client-presentable bar.
 allowed-tools: Bash(gh issue view:*), Bash(gh search:*), Bash(gh issue list:*), Bash(gh pr comment:*), Bash(gh pr diff:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh api:*), Bash(git rev-parse:*), Bash(git log:*), Read, Glob, Grep, Write, Task, TaskCreate, TaskUpdate, TaskGet, TaskList
 argument-hint: "<PR_URL> [--comment]"
 ---
@@ -130,10 +130,12 @@ Each agent must return findings in this structured format:
      `client_id` in the body and never a secret or an `Authorization` header
      (`public-client/public/oidc.js`). A change that sends a secret from the public sample, or
      that drops Basic auth from the confidential sample when a secret is configured, is CRITICAL.
-   - **`id_token` verification** — RS256 only (the algorithm in the header is never trusted to
-     choose itself), with `iss`, `aud` (including the `azp` rule when `aud` has more than one
-     value), `exp`/`iat` with the fixed clock-skew leeway, and `nonce` all checked — see the
-     Twin-Verifier Invariant agent below for the additional cross-sample requirement.
+   - **`id_token` verification** — an allow-list of RS256 and RS384, with the algorithm taken from
+     the matched JWK's `alg` (the header's `alg` must equal it and is never trusted to choose
+     itself; a key with no `alg`, a non-RSA key, or an RSA key under 2048 bits is rejected), with
+     `iss`, `aud` (including the `azp` rule when `aud` has more than one value), `exp`/`iat` with
+     the fixed clock-skew leeway, and `nonce` all checked — see the Twin-Verifier Invariant agent
+     below for the additional cross-sample requirement.
    - **`/userinfo`** — the only place either sample sends `Authorization: Bearer`
      (`userinfo()` in each `oidc.js`); a Bearer header anywhere else is HIGH.
    - **API calls** — the access token travels as `x-api-key`, never `Authorization: Bearer`

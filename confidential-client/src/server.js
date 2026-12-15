@@ -1033,7 +1033,7 @@ export function createServer(config) {
         }
 
         const accessToken = tokenRes.body.access_token;
-        const steps = ['Code exchanged for tokens', 'ID token verified (RS256, nonce checked)'];
+        const steps = ['Code exchanged for tokens', 'ID token verified (signature, nonce checked)'];
 
         // Identity comes from /userinfo — the id_token proves who signed in
         // (sub), /userinfo carries the claims the granted scopes release.

@@ -78,9 +78,19 @@ export async function exchangeCode(discovery, { clientId, code, redirectUri, ver
   return { status: res.status, body };
 }
 
-// Verifies signature (RS256 only — the header never chooses the algorithm),
-// issuer, audience, expiry, and nonce. Throws a descriptive error on any
-// failure; returns the claims only once everything checks out.
+// The signature algorithms an id_token may use, and the hash each one
+// verifies with. A Map, not an object literal, so a header alg such as
+// "toString" cannot match something inherited from Object.prototype.
+const ID_TOKEN_ALGS = new Map([
+  ['RS256', 'SHA-256'],
+  ['RS384', 'SHA-384'],
+]);
+const MIN_RSA_MODULUS_BITS = 2048;
+
+// Verifies signature (RS256 or RS384, bound to the published key — the
+// header never chooses the algorithm on its own), issuer, audience, expiry,
+// and nonce. Throws a descriptive error on any failure; returns the claims
+// only once everything checks out.
 //
 // The server-side sample has the same function written against Node's crypto
 // module — confidential-client/src/oidc.js. The two are deliberately
@@ -93,17 +103,31 @@ export async function verifyIdToken(idToken, { jwks, issuer, clientId, nonce }) 
   if (parts.length !== 3) throw new Error('id_token is not a JWT');
   const [h, p, s] = parts;
   const header = base64UrlToJson(h);
-  if (header.alg !== 'RS256') throw new Error(`id_token alg must be RS256, got ${header.alg}`);
+  if (!ID_TOKEN_ALGS.has(header.alg)) throw new Error(`id_token alg must be RS256 or RS384, got ${header.alg}`);
 
   const jwk = (jwks.keys || []).find((k) => k.kid === header.kid);
   if (!jwk) throw new Error(`no signing key found for kid ${header.kid}`);
+  // The published key decides the algorithm; the header only has to agree
+  // with it. A key that declares no alg is rejected rather than guessed at
+  // (the issuer publishes one on every signing key).
+  if (!ID_TOKEN_ALGS.has(jwk.alg)) {
+    throw new Error(`signing key ${header.kid} must declare alg RS256 or RS384, got ${jwk.alg}`);
+  }
+  if (header.alg !== jwk.alg) {
+    throw new Error(`id_token alg ${header.alg} does not match the signing key's alg ${jwk.alg}`);
+  }
+  if (jwk.kty !== 'RSA') throw new Error(`signing key ${header.kid} must be RSA, got ${jwk.kty}`);
   const key = await crypto.subtle.importKey(
     'jwk',
     jwk,
-    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+    { name: 'RSASSA-PKCS1-v1_5', hash: ID_TOKEN_ALGS.get(jwk.alg) },
     false,
     ['verify'],
   );
+  const bits = key.algorithm.modulusLength;
+  if (!(bits >= MIN_RSA_MODULUS_BITS)) {
+    throw new Error(`signing key ${header.kid} must be at least ${MIN_RSA_MODULUS_BITS} bits, got ${bits}`);
+  }
   const signedData = new TextEncoder().encode(`${h}.${p}`);
   const signatureOk = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, base64UrlToBytes(s), signedData);
   if (!signatureOk) throw new Error('id_token signature is invalid');

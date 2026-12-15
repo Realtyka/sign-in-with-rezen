@@ -404,7 +404,7 @@ async function testProtocol() {
   }
 
   await expectRejected('wrong-key', 'verifyIdToken rejects a valid RS256 id_token signed with a key that is not in the JWKS');
-  await expectRejected('bad-alg', 'verifyIdToken rejects an id_token whose alg is not RS256');
+  await expectRejected('bad-alg', 'verifyIdToken rejects an id_token whose alg is not RS256 or RS384');
   await expectRejected('bad-nonce', 'verifyIdToken rejects a nonce mismatch');
   await expectRejected('bad-iss', 'verifyIdToken rejects an iss mismatch');
   await expectRejected('bad-aud', 'verifyIdToken rejects an aud that does not include this client');
@@ -536,9 +536,11 @@ async function testSharedVector() {
     nonce: vector.params.nonce,
   };
 
-  const claims = await verifyIdToken(vector.valid.idToken, options);
-  assert.deepEqual(claims, vector.valid.claims, 'the shared vector\'s valid id_token should verify to its recorded claims');
-  ok(`shared vector: ${vector.valid.name}`);
+  for (const good of [vector.valid, ...vector.alsoValid]) {
+    const claims = await verifyIdToken(good.idToken, options);
+    assert.deepEqual(claims, good.claims, `shared vector: "${good.name}" should verify to its recorded claims`);
+    ok(`shared vector: ${good.name}`);
+  }
 
   for (const bad of vector.invalid) {
     await assert.rejects(

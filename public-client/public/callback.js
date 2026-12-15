@@ -145,7 +145,7 @@ async function run() {
     steps: [
       wasPopup ? 'Popup opened and completed sign-in' : 'Redirect fallback used (popup blocked)',
       'Code exchanged (public client, PKCE only)',
-      'ID token verified (RS256, nonce checked)',
+      'ID token verified (signature, nonce checked)',
     ],
   };
 

@@ -35,5 +35,5 @@ not a secret.
 In either project: `cp .env.example .env`, fill in your registered client's values,
 `npm start`, `npm test`. Node ≥ 18, no dependencies. Details in each project's README.
 
-`test-vectors/` holds one signed `id_token` both test suites verify, so the two verifiers
+`test-vectors/` holds the signed `id_token`s both test suites verify, so the two verifiers
 cannot drift.

@@ -414,7 +414,7 @@ async function runFlow(label, { clientSecret }) {
   }
   ok(`${label}: callback rejects an iss mismatch`);
 
-  // Negative: an id_token signed with alg other than RS256 is rejected.
+  // Negative: an id_token signed with alg other than RS256 or RS384 is rejected.
   stub.setTokenMode('bad-alg');
   {
     const { cookie: c, callbackLocation: cb } = await beginFlow();
@@ -422,7 +422,7 @@ async function runFlow(label, { clientSecret }) {
     assert.equal(res.status, 400, `${label}: an HS256 id_token should be rejected`);
   }
   stub.setTokenMode('ok');
-  ok(`${label}: callback rejects an id_token whose alg is not RS256`);
+  ok(`${label}: callback rejects an id_token whose alg is not RS256 or RS384`);
 
   // Negative: an id_token whose SIGNED iss claim names a different issuer is
   // rejected. The callback-query iss check above is a separate control — it
@@ -695,9 +695,11 @@ async function testSharedVector() {
     nonce: vector.params.nonce,
   };
 
-  const claims = await verifyIdToken(vector.valid.idToken, options);
-  assert.deepEqual(claims, vector.valid.claims, 'the shared vector\'s valid id_token should verify to its recorded claims');
-  ok(`shared vector: ${vector.valid.name}`);
+  for (const good of [vector.valid, ...vector.alsoValid]) {
+    const claims = await verifyIdToken(good.idToken, options);
+    assert.deepEqual(claims, good.claims, `shared vector: "${good.name}" should verify to its recorded claims`);
+    ok(`shared vector: ${good.name}`);
+  }
 
   for (const bad of vector.invalid) {
     await assert.rejects(
