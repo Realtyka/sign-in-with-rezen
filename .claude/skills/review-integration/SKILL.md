@@ -70,12 +70,17 @@ checklist mirrors this list including it.
    `confidential-client/src/oidc.js`); public clients send `client_id` in the body and never a
    secret or an `Authorization` header (reference: `exchangeCode()` in
    `public-client/public/oidc.js`).
-6. **`id_token` verification** — signature (RS256 only — the header's `alg` is never trusted to
-   choose the algorithm), `iss`, `aud` (with the `azp` rule when `aud` has more than one value),
+6. **`id_token` verification** — signature against an allow-list of RS256 and RS384, with the
+   algorithm taken from the matched JWK's `alg` (the header's `alg` must equal it and never
+   chooses on its own; a key with no `alg`, a non-RSA key, or an RSA key under 2048 bits is
+   rejected), `iss`, `aud` (with the `azp` rule when `aud` has more than one value),
    `exp`/`iat` with a small clock-skew leeway, and `nonce`. Reference: `verifyIdToken()` — written
    twice in this repository, once against Node's `crypto` (`confidential-client/src/oidc.js`) and
    once against the Web Crypto API (`public-client/public/oidc.js`), deliberately identical in
-   what each accepts, rejects, and says when it rejects.
+   what each accepts, rejects, and says when it rejects. Tokens are RS256 today; RS384 may be
+   used later, one client at a time. A library that checks one algorithm per client and defaults
+   to RS256 (Spring Security, `openid-client` v5) verifies today's tokens correctly — not a
+   finding; at most a LOW note naming the setting, never a change to make now.
 7. **`/userinfo`** — the only exchange that uses `Authorization: Bearer`. Reference: `userinfo()`
    in either sample's `oidc.js`.
 8. **API call header** — does a resource API call send the access token as an API key header
@@ -142,9 +147,9 @@ behaviour — including an exchange it omits entirely, where the sample implemen
 
 Severity guide:
 - **HIGH** — a protocol weakening that an attacker could exploit (missing/weak PKCE, missing
-  `state`/`nonce` check, `alg` not pinned to RS256, missing `iss`/`aud`/`exp` check, a secret or
-  refresh token persisted somewhere a public client shouldn't keep it, revocation skipped on
-  disconnect).
+  `state`/`nonce` check, `alg` taken from the token header alone or not limited to RS256/RS384,
+  missing `iss`/`aud`/`exp` check, a secret or refresh token persisted somewhere a public client
+  shouldn't keep it, revocation skipped on disconnect).
 - **MEDIUM** — a correctness or robustness gap that isn't directly exploitable but should be
   fixed (Bearer used somewhere other than `/userinfo`, an API key sent as Bearer instead of
   `x-api-key`, error codes not mapped, redirect URI matching that isn't exact).

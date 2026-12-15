@@ -536,9 +536,11 @@ async function testSharedVector() {
     nonce: vector.params.nonce,
   };
 
-  const claims = await verifyIdToken(vector.valid.idToken, options);
-  assert.deepEqual(claims, vector.valid.claims, 'the shared vector\'s valid id_token should verify to its recorded claims');
-  ok(`shared vector: ${vector.valid.name}`);
+  for (const good of [vector.valid, ...vector.alsoValid]) {
+    const claims = await verifyIdToken(good.idToken, options);
+    assert.deepEqual(claims, good.claims, `shared vector: "${good.name}" should verify to its recorded claims`);
+    ok(`shared vector: ${good.name}`);
+  }
 
   for (const bad of vector.invalid) {
     await assert.rejects(

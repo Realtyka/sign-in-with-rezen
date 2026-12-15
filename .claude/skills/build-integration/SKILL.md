@@ -55,8 +55,8 @@ transliterated from JavaScript:
 4. Callback handling with `state` checked before anything else in the response is trusted
 5. Token exchange with client authentication by type (Basic + RFC 6749 §2.3.1 form-encoding for
    confidential; `client_id` in the body for public)
-6. `id_token` verification (RS256 only, `iss`, `aud`/`azp`, `exp`/`iat` with clock-skew leeway,
-   `nonce`)
+6. `id_token` verification (RS256 or RS384, algorithm from the matched key's `alg`, `iss`,
+   `aud`/`azp`, `exp`/`iat` with clock-skew leeway, `nonce`)
 7. `/userinfo` (the only exchange using `Authorization: Bearer`)
 8. API calls with the access token as an API key header (`x-api-key`)
 9. Revocation / disconnect (RFC 7009 — token in the body, any response status accepted). Scope:
@@ -82,26 +82,39 @@ sample has a reference behaviour for.
 Prefer the target stack's own established OIDC or JWT library for signature and JWKS verification
 when a mature one already exists in that ecosystem — don't hand-roll cryptography where the stack
 has a trusted answer. When no such library exists (or the target's constraints rule it out), port
-the sample's `verifyIdToken()` logic: RS256-only, JWKS lookup by `kid`, then `iss`/`aud`/`azp`/
-`exp`/`iat`/`nonce` checks in that order, matching the two samples' shared behaviour.
+the sample's `verifyIdToken()` logic: header `alg` on the RS256/RS384 allow-list, JWKS lookup by
+`kid`, the key's `alg` on the allow-list and equal to the header's, an RSA key of at least 2048
+bits, the signature checked with the hash for the key's `alg`, then `iss`/`aud`/`azp`/`exp`/`iat`/
+`nonce` checks in that order, matching the two samples' shared behaviour.
+
+Tokens are RS256 today; RS384 may be used later. Some libraries check one algorithm per client and
+default to RS256 (Spring Security, `openid-client` v5). That verifies today's tokens; it fails the
+vector's RS384 case until the library's algorithm setting allows RS384. Allow both where the
+library takes a list; otherwise leave the default and say so in the hand-off.
 
 Either way, **run `test-vectors/id-token.json` through the result as a test.** The vector contains:
-- `jwks` — one RSA public key, and `params` — the `issuer`, `clientId`, and `nonce` the vector's
-  tokens were signed for.
+- `jwks` — the published public keys: an RS256 key and an RS384 key (RSA-3072) that sign the valid
+  tokens, plus keys that exist only to be refused (a second RS256 key, an RSA-1024 key, a key with
+  no `alg`, and an EC key labelled RS256). `params` — the `issuer`, `clientId`, and `nonce` the
+  vector's tokens were signed for.
 - `valid` — one well-formed RS256 `id_token` signed by the published key, plus the exact `claims`
-  object verification should return for it.
-- `invalid` — ten tokens, each breaking exactly one check, with an `expect` string naming what
-  the rejection reason should contain: a token signed by a key not in the JWKS (wrong signature),
-  an HS256 token (wrong algorithm), a `kid` naming a key absent from the JWKS, a mismatched `iss`,
-  an `aud` that excludes the client, a multi-value `aud` with no `azp` naming the client, an `azp`
-  naming a different client, an expired token, an `iat` in the future, and a mismatched `nonce`.
+  object verification should return for it. `alsoValid` — more cases of the same shape (today, one
+  RS384 `id_token` from the RS384 key).
+- `invalid` — tokens each breaking exactly one check, with an `expect` string naming what the
+  rejection reason should contain: a token signed by a key not in the JWKS (wrong signature), an
+  HS256 token (wrong algorithm), a `kid` naming a key absent from the JWKS, a mismatched `iss`, an
+  `aud` that excludes the client, a multi-value `aud` with no `azp` naming the client, an `azp`
+  naming a different client, an expired token, an `iat` in the future, a mismatched `nonce`, `alg`
+  values `none` and `toString`, an RS384 header on an RS256 key and an RS256 header on an RS384
+  key (each with a signature that is genuinely valid under the header's hash), and tokens from the
+  RSA-1024 key, the key with no `alg`, and the EC key.
 
-The test must assert: verifying `valid.idToken` against `jwks`/`params` succeeds and returns
-exactly `valid.claims`; verifying each `invalid[].idToken` against the same `jwks`/`params` fails,
-with a rejection reason containing that case's `expect` string. Both samples' own test suites
-(`confidential-client/test/smoke.mjs`, `public-client/test/smoke.mjs`) run this same vector through
-their own verifiers this same way — use them as a model for the assertions if the target's test
-runner needs an example.
+The test must assert: verifying `valid.idToken`, and each `alsoValid[].idToken`, against
+`jwks`/`params` succeeds and returns exactly that case's `claims`; verifying each
+`invalid[].idToken` against the same `jwks`/`params` fails, with a rejection reason containing
+that case's `expect` string. Both samples' own test suites (`confidential-client/test/smoke.mjs`,
+`public-client/test/smoke.mjs`) run this same vector through their own verifiers this same way —
+use them as a model for the assertions if the target's test runner needs an example.
 
 ## Step 6: Port the sign-in button
 
@@ -154,7 +167,8 @@ exchange, so a later review of this integration and this build agree on what "do
 - [ ] Authorize request sends `response_type=code`, fresh `state`, fresh `nonce`, PKCE challenge
 - [ ] Callback checks `state` before trusting anything else in the response
 - [ ] Token exchange authenticates by client type (Basic + form-encoding, or `client_id` in body)
-- [ ] `id_token` verified: RS256 only, `iss`, `aud`/`azp`, `exp`/`iat`, `nonce`
+- [ ] `id_token` verified: RS256/RS384 allow-list, algorithm from the matched key's `alg`, `iss`,
+      `aud`/`azp`, `exp`/`iat`, `nonce`
 - [ ] `id_token` verification tested against `test-vectors/id-token.json` (valid + all invalid cases)
 - [ ] `/userinfo` is the only place `Authorization: Bearer` is used
 - [ ] API calls send the access token as `x-api-key`, not Bearer

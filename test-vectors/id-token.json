@@ -14,6 +14,46 @@
         "kid": "test-vector-key-1",
         "use": "sig",
         "alg": "RS256"
+      },
+      {
+        "kty": "RSA",
+        "n": "4TGq-wPcMMCZVOASlh7YV67A-Uqv1ZcoVmBfIsfamCJ8r8qv_JVhgqycx5O7rcCFKruGXwcLg1H4IqPjDDGIYyXo6jEbDbk0d4y6gGCEdp5uSmWlQOaIyx3fnqgtDzdB9NVHCsYpjerd1agFS4S3dzcWQTrVxkhRTH4zIAmeEixiqDo6bnKhFIfWgPIxu0AUT7qPb46rAS8YfVr5O8yy-we8EiXDSR5z-zm4p4eADMd2U2cIxbT5lB-EAzDbjgHjtKNkTkTCplkblZhtb8Yixel2QAnYHm6fTLc5VRrUFB1P1HZQN-EoNdmFLHGCBG1lQoOaq-DtzysETOkquunpnum-N3lpFrVba41qlJyJ4hD5VGtTLaCLptfBo9p4on0k4a6ScFkjpfG5b6t_jWZeLPcHCeQhB0ZalN4M0TvUmxtKfyH4ovW4PpAkxeVnLEcxCTezKR2g9mHA8b__OhYU_vf3tSi5zqxWoHH8WGTdvYo7zlEzor0PkBpcjTDUKqmP",
+        "e": "AQAB",
+        "kid": "test-vector-key-2",
+        "use": "sig",
+        "alg": "RS384"
+      },
+      {
+        "kty": "RSA",
+        "n": "1-aLfp41jXCwEILtsWxe1b0BBc8wkk2yQF3Ri4Ns-YVM-H-8jOSIh-Gm8SlvsUBbBk3c7p6rJ0uwqmmVvXux_HSjb0ntVt8pES4l4FQdije8PX7SIDuYNzpAcKvvUbkW2Vp1HKaG-NZzZNsIhPeGML3dMn75XsxBpVDeU6MU-cKEDhtp6C03Q74LldM2OQ9psRmzbNhjGvYGFTCCRxwvqEyVq5UIsZ6xahEKT2xvapo5gsbXYPWdN4yOx7rbofeRa95wKsU4fmFnllSX3RlEqLZFtKUkaGYzAQGysTRqNmWG5P_m1HY4_3W8cZPvrN0HI9u0qIp9jztY8OYMgOY2Hw",
+        "e": "AQAB",
+        "kid": "test-vector-key-3",
+        "use": "sig",
+        "alg": "RS256"
+      },
+      {
+        "kty": "RSA",
+        "n": "vIeAyqtJodRwBW5FetWpx2skvdAG1_2FiWea8pqAZY37YmjqusO9JGo8qFMbBJd9UpqY3yy9gsrd0HHByDhFAXcVg1mtpdorkjJ3F4_kxedTWCTmlya_f82VTnc2aIkw31hyO_SuOiCXpiXt_DYIP1t-Qzu-vEio3tsPaq8DSts",
+        "e": "AQAB",
+        "kid": "test-vector-weak-key",
+        "use": "sig",
+        "alg": "RS256"
+      },
+      {
+        "kty": "RSA",
+        "n": "qjlVMvC-yHbTB-__YtI3vFbUcOktVP2zJkGF9PitSXana8SVz65FyzlmPO7upRaEeBbXHnNUzz4S7YFfXB6RKTOWRUcpYFkWuBADDk5Ei-cRFqxpvchBMhg2x8Col9zWOk8e4zDNUXsXxDAriMzz_ohvauNmBB6Xip91i3epiOwUbq1Ld2vKFukFT90ha9eBp-OAsueCnbVPtsd8CTj588pMYhJxHi1ZRHfDKvKQ2FXBvnmrbV3Uegw8f-sbHXnASE9tcjmpz7OSz9YNz-KYwjpKKCnwy9iki_QK7xhZpLkKrsq6j9_GxWcpfkHfJlIso3ozhyFX9SZY6haz5Pr0lQ",
+        "e": "AQAB",
+        "kid": "test-vector-key-no-alg",
+        "use": "sig"
+      },
+      {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "NVPmP6cS0jJdjnkjvPKo_hvp8eEjsGJZQVtBp_iYy_M",
+        "y": "zS18gzhPi02ch0U0-pXcKFWcZH5j2X-5FRraV-cbOcA",
+        "kid": "test-vector-ec-key",
+        "use": "sig",
+        "alg": "RS256"
       }
     ]
   },
@@ -32,6 +72,23 @@
       "yentaId": "yenta-example-0001"
     }
   },
+  "alsoValid": [
+    {
+      "name": "a well-formed RS384 id_token from the published RS384 key",
+      "idToken": "eyJhbGciOiJSUzM4NCIsInR5cCI6IkpXVCIsImtpZCI6InRlc3QtdmVjdG9yLWtleS0yIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLmNvbSIsImF1ZCI6ImFwcF9leGFtcGxlX2NsaWVudCIsInN1YiI6InVzZXItZXhhbXBsZS0wMDAxIiwiZXhwIjo0MTAyNDQ0ODAwLCJpYXQiOjE3MzU2ODk2MDAsIm5vbmNlIjoibl9leGFtcGxlXzdmNGMyYTE5ZDBiMyIsIm5hbWUiOiJBZGEgTG92ZWxhY2UiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInllbnRhSWQiOiJ5ZW50YS1leGFtcGxlLTAwMDEifQ.2bBbYAYJk0xDGA4CWuELuNXcaeq5gpTNDWnUpTmnw24rLwRowvjYo9petf-GOSAxhqyGpX6RVO-MxlWDe51454MguLU2WCLCcOCYHuFPvn6_d0bXvikOXjTSzPNTkzyPjQ-jBMHD-xszZWwgETmoYjqgLncEJSexbOpuck2644nF7TMk69Vphr38ycZidbTA-vLN6XMeYYpW375aVaOl3X5LlCIsqs4UpqrrSsg9pCA59VDyCmGp0SjmarWc7iQZLTWq1B2R2nGEm15ZhnpH9KwSJAB1nBs2JsDMbE9zbTasvku7EHKepBn77S5l_lqerE7q07XJRBqH1WGVM9sImfRutoPahfkZm8VZOtDzZtMONpHzTMnKdcJ6XrLobZuBCb2CzM87wTSnTjfdH2_aIS72KXqC3m-PSCxNRXUPt07jsyex2JWY0lY5wFnZBL0p1Q0y1eSqwacXkPvTj993gd2PaVPUNNwCWAWY9a9z3VA2mqvWF345eSTW2Y-f1I9w",
+      "claims": {
+        "iss": "https://issuer.example.com",
+        "aud": "app_example_client",
+        "sub": "user-example-0001",
+        "exp": 4102444800,
+        "iat": 1735689600,
+        "nonce": "n_example_7f4c2a19d0b3",
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "yentaId": "yenta-example-0001"
+      }
+    }
+  ],
   "invalid": [
     {
       "name": "signed with a different RSA key (valid RS256, wrong key)",
@@ -82,6 +139,41 @@
       "name": "nonce does not match the one sent to /authorize",
       "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InRlc3QtdmVjdG9yLWtleS0xIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLmNvbSIsImF1ZCI6ImFwcF9leGFtcGxlX2NsaWVudCIsInN1YiI6InVzZXItZXhhbXBsZS0wMDAxIiwiZXhwIjo0MTAyNDQ0ODAwLCJpYXQiOjE3MzU2ODk2MDAsIm5vbmNlIjoibl9ub3RfdGhlX29uZV93ZV9zZW50IiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsImVtYWlsIjoiYWRhQGV4YW1wbGUuY29tIiwieWVudGFJZCI6InllbnRhLWV4YW1wbGUtMDAwMSJ9.RuWQ3f2CvH60rLFzCLqt_C0TP5ThsJspt-oufCVLpxOkv6RPRt_Jt3NTfk8foBcaRInxt5A3_6HRLmDVwlQiDYVlEDsHAG0l8rEfqWvdy57yz9TSClsSyg-UAXpGQqngeJylDsyI8SiOesMZpWuuYz2XYXi6UCGMKpKIL-a3GW0oo9Rbxw05U7xciZtsQ_CGp6phADyGUM9sb5xf_IVwyVCTWlNptG-HdpJ30oayGhfK682ZnLlPBlQey7mnFw7AobvmB4sMMZTiMYekWFVSqURSWgT5bN0g7E88RkhT11gWodqKCZqw8Xct5pJj_Z7zgLjV9faduHILnlg38HCEow",
       "expect": "nonce does not match"
+    },
+    {
+      "name": "alg is none",
+      "idToken": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIiwia2lkIjoidGVzdC12ZWN0b3Ita2V5LTEifQ.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLmNvbSIsImF1ZCI6ImFwcF9leGFtcGxlX2NsaWVudCIsInN1YiI6InVzZXItZXhhbXBsZS0wMDAxIiwiZXhwIjo0MTAyNDQ0ODAwLCJpYXQiOjE3MzU2ODk2MDAsIm5vbmNlIjoibl9leGFtcGxlXzdmNGMyYTE5ZDBiMyIsIm5hbWUiOiJBZGEgTG92ZWxhY2UiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInllbnRhSWQiOiJ5ZW50YS1leGFtcGxlLTAwMDEifQ.",
+      "expect": "must be RS256 or RS384"
+    },
+    {
+      "name": "alg names a property every JavaScript object has (toString)",
+      "idToken": "eyJhbGciOiJ0b1N0cmluZyIsInR5cCI6IkpXVCIsImtpZCI6InRlc3QtdmVjdG9yLWtleS0xIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLmNvbSIsImF1ZCI6ImFwcF9leGFtcGxlX2NsaWVudCIsInN1YiI6InVzZXItZXhhbXBsZS0wMDAxIiwiZXhwIjo0MTAyNDQ0ODAwLCJpYXQiOjE3MzU2ODk2MDAsIm5vbmNlIjoibl9leGFtcGxlXzdmNGMyYTE5ZDBiMyIsIm5hbWUiOiJBZGEgTG92ZWxhY2UiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInllbnRhSWQiOiJ5ZW50YS1leGFtcGxlLTAwMDEifQ.",
+      "expect": "must be RS256 or RS384"
+    },
+    {
+      "name": "header says RS384 but the key is published for RS256 (signature valid under SHA-384)",
+      "idToken": "eyJhbGciOiJSUzM4NCIsInR5cCI6IkpXVCIsImtpZCI6InRlc3QtdmVjdG9yLWtleS0zIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLmNvbSIsImF1ZCI6ImFwcF9leGFtcGxlX2NsaWVudCIsInN1YiI6InVzZXItZXhhbXBsZS0wMDAxIiwiZXhwIjo0MTAyNDQ0ODAwLCJpYXQiOjE3MzU2ODk2MDAsIm5vbmNlIjoibl9leGFtcGxlXzdmNGMyYTE5ZDBiMyIsIm5hbWUiOiJBZGEgTG92ZWxhY2UiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInllbnRhSWQiOiJ5ZW50YS1leGFtcGxlLTAwMDEifQ.yE0x_tKlkFn2L2_dt1yjzdTP-8C3GP_8gdod5Q2mkxi1rH4w8Mm7qk9ZtfyjxoFb-PV2KYHnZZAe4_bUEEbJYbvML8xCDCBSxVt-C1ZU3UB1TArzjGDX2FANoJKM6W-XDdymaS1uzU6V_TpsJC9iFEysxX9A702-1aVXXX59nl6iuUIWh8uvXon9wsqkwDBSnEzhPZeRfv4es2kLiYELnRgUgl562ChXlDy12rWAmY59aYSmZRZqcikdSZ84EBuTMkbGs9GLedfxwpFlsaHNdaz5PX0z-CE6pWKj9J31GVODcI7H5fUddUaLz6kYcY9zFb1mCg7TXb8CIcusztZCww",
+      "expect": "does not match the signing key"
+    },
+    {
+      "name": "header says RS256 but the key is published for RS384 (signature valid under SHA-256)",
+      "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InRlc3QtdmVjdG9yLWtleS0yIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLmNvbSIsImF1ZCI6ImFwcF9leGFtcGxlX2NsaWVudCIsInN1YiI6InVzZXItZXhhbXBsZS0wMDAxIiwiZXhwIjo0MTAyNDQ0ODAwLCJpYXQiOjE3MzU2ODk2MDAsIm5vbmNlIjoibl9leGFtcGxlXzdmNGMyYTE5ZDBiMyIsIm5hbWUiOiJBZGEgTG92ZWxhY2UiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInllbnRhSWQiOiJ5ZW50YS1leGFtcGxlLTAwMDEifQ.Ymi4phmo_6MTGhfP9bSFmOLkKTQ5ksuucYbBvJ-8aVHj_WrKXCZfYN7Ki4-6egYMDYVR8VEnBeQnHDqnn4jwphAXeUqUI5jK_3GiSHxo1rg6_fQc8nQaFaYt0Chpwo5ociUMgK57LZWk_HjNT1eTTKlxgnw4a1B3kz54DkD5f0_aRSEIkmnFwNHgvP0Wt94oH0Rf83m2JkE9fADvJY1Qz8wycYNrxPCsbMTlJbLr_8sXrKQcht81INUR4EdZ4u-ySXJ8hAKcPqWCyMBXjzesaXEYhIzOBdUUZE50XM2V3OqB2p7lFC29hPIUqn-VogvdRxQzB9I8sgeJMy4GcaHcnh3mU78TX1xZQ8mWJwKuviIzNb44P97IjxSpNhS-PA-NhQOxeU1yObPPXM-NgNU0Rjv8qIDS6SNfs_u4Fnf0ZjkLo8KrIQQDPIm3BfIIFNqkJ9Bh440T2lZNB2XEHbZNzzJ7CwjvhpauHAey95aMbXh6VRIPFXGCp9ey5mRUWDF3",
+      "expect": "does not match the signing key"
+    },
+    {
+      "name": "signed by a published RSA key shorter than 2048 bits",
+      "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InRlc3QtdmVjdG9yLXdlYWsta2V5In0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLmNvbSIsImF1ZCI6ImFwcF9leGFtcGxlX2NsaWVudCIsInN1YiI6InVzZXItZXhhbXBsZS0wMDAxIiwiZXhwIjo0MTAyNDQ0ODAwLCJpYXQiOjE3MzU2ODk2MDAsIm5vbmNlIjoibl9leGFtcGxlXzdmNGMyYTE5ZDBiMyIsIm5hbWUiOiJBZGEgTG92ZWxhY2UiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInllbnRhSWQiOiJ5ZW50YS1leGFtcGxlLTAwMDEifQ.b0uHkKcmdJuzD9lck9vzRcuE38ZGeKUgArxUSnNbHGqH5R-uLeXmXV0RhohOH9AE-ch_IfVSJqWLIqoBTecXe8d8ruR3jBCu-h-QEJbAdOzhk5Ad_cObhcHYgDf36caZXjIR7PrB5KVC6oYg7f4MV7H-y_hl8fl8Zumewe3DEY0",
+      "expect": "at least 2048 bits"
+    },
+    {
+      "name": "signed by a published key that declares no alg",
+      "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InRlc3QtdmVjdG9yLWtleS1uby1hbGcifQ.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLmNvbSIsImF1ZCI6ImFwcF9leGFtcGxlX2NsaWVudCIsInN1YiI6InVzZXItZXhhbXBsZS0wMDAxIiwiZXhwIjo0MTAyNDQ0ODAwLCJpYXQiOjE3MzU2ODk2MDAsIm5vbmNlIjoibl9leGFtcGxlXzdmNGMyYTE5ZDBiMyIsIm5hbWUiOiJBZGEgTG92ZWxhY2UiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInllbnRhSWQiOiJ5ZW50YS1leGFtcGxlLTAwMDEifQ.f_U8dTeYUtVGUnd9MQUDyKo1gepaKXXa_W8cUHKhpAGpJNpVQYU1COLZIAUGrREQAgd2rmBdUMiYAR18TOGTlY50UwY0oGZL67eVfkQoeNYwwqMVFlXK5qi1Mc8BhTFjyOBk1WIniSoPE_lshqAnc76BC_0SKezth9tw1Yoeuz3YpwSt_Bw6jo9-9ofy_BeHd3FwIPDIV9UCh3jnmQirX6O2RuJoxtaWavHPxqnmadb558ueTGmHaycppM9PbpghSPwrzPaTFeABBflOND8Nqo6zFwotRNqD7sfU-vMNUiXwcRjSvCTC1hYaD4S3uC2Hg_-WLhdaw_FcXJ5_vqA9Og",
+      "expect": "must declare alg RS256 or RS384"
+    },
+    {
+      "name": "signed by a published key that is not RSA (an EC key labelled RS256)",
+      "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InRlc3QtdmVjdG9yLWVjLWtleSJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlLmNvbSIsImF1ZCI6ImFwcF9leGFtcGxlX2NsaWVudCIsInN1YiI6InVzZXItZXhhbXBsZS0wMDAxIiwiZXhwIjo0MTAyNDQ0ODAwLCJpYXQiOjE3MzU2ODk2MDAsIm5vbmNlIjoibl9leGFtcGxlXzdmNGMyYTE5ZDBiMyIsIm5hbWUiOiJBZGEgTG92ZWxhY2UiLCJlbWFpbCI6ImFkYUBleGFtcGxlLmNvbSIsInllbnRhSWQiOiJ5ZW50YS1leGFtcGxlLTAwMDEifQ.MEUCIGH5zMOHpgX5w-RYQc3bW50YwqOMV3A-Z25hAxJ5mlr9AiEAwQd7u2Ll0ScgozQCJEdfCmaNVcJeRD30Fg_sAuEdGrg",
+      "expect": "must be RSA"
     }
   ]
 }
