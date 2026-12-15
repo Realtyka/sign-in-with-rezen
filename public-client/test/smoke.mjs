@@ -404,7 +404,7 @@ async function testProtocol() {
   }
 
   await expectRejected('wrong-key', 'verifyIdToken rejects a valid RS256 id_token signed with a key that is not in the JWKS');
-  await expectRejected('bad-alg', 'verifyIdToken rejects an id_token whose alg is not RS256');
+  await expectRejected('bad-alg', 'verifyIdToken rejects an id_token whose alg is not RS256 or RS384');
   await expectRejected('bad-nonce', 'verifyIdToken rejects a nonce mismatch');
   await expectRejected('bad-iss', 'verifyIdToken rejects an iss mismatch');
   await expectRejected('bad-aud', 'verifyIdToken rejects an aud that does not include this client');

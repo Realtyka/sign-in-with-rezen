@@ -112,7 +112,19 @@ Either way, **run `test-vectors/id-token.json` through the result as a test.** T
 The test must assert: verifying `valid.idToken`, and each `alsoValid[].idToken`, against
 `jwks`/`params` succeeds and returns exactly that case's `claims`; verifying each
 `invalid[].idToken` against the same `jwks`/`params` fails, with a rejection reason containing
-that case's `expect` string. Both samples' own test suites (`confidential-client/test/smoke.mjs`,
+that case's `expect` string (a library words its own errors, so there assert only that it
+rejects).
+
+Three cases go beyond what a library promises. When a library does the verification, they are not
+a reason to replace it with hand-written cryptography:
+- **The RS384 token in `alsoValid`** — a client set to RS256 alone rejects it, correctly. Skip the
+  case, or assert the rejection.
+- **The key with no `alg`** — `alg` is optional on a JWK, so a library may accept this token.
+  Refusing it is the samples' own stricter rule. Skip the case, or add a check on the key.
+- **The RSA-1024 key** — some libraries set no minimum key size. Skip the case, or add a check on
+  the key.
+
+Name every skipped case in the hand-off. Both samples' own test suites (`confidential-client/test/smoke.mjs`,
 `public-client/test/smoke.mjs`) run this same vector through their own verifiers this same way —
 use them as a model for the assertions if the target's test runner needs an example.
 
@@ -169,7 +181,8 @@ exchange, so a later review of this integration and this build agree on what "do
 - [ ] Token exchange authenticates by client type (Basic + form-encoding, or `client_id` in body)
 - [ ] `id_token` verified: RS256/RS384 allow-list, algorithm from the matched key's `alg`, `iss`,
       `aud`/`azp`, `exp`/`iat`, `nonce`
-- [ ] `id_token` verification tested against `test-vectors/id-token.json` (valid + all invalid cases)
+- [ ] `id_token` verification tested against `test-vectors/id-token.json` (`valid`, `alsoValid`, and
+      all `invalid` cases; any library exception from Step 5 is named in the hand-off)
 - [ ] `/userinfo` is the only place `Authorization: Bearer` is used
 - [ ] API calls send the access token as `x-api-key`, not Bearer
 - [ ] Revocation sends the token in the POST body and treats the response as idempotent, not an oracle
